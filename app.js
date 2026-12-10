@@ -8,11 +8,15 @@ const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", si
 
 let ilanlar = [];
 
+// ---------- Dört durum ----------
+
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
   $("#durum").textContent = mesaj;
 }
+
+// ---------- Kart üretimi ----------
 
 // Bir ilan nesnesinden bir kart (<li>) üretir.
 function kart(ilan) {
@@ -38,11 +42,33 @@ function kart(ilan) {
 }
 
 // Verilen listeyi #ilanlar içine çizer ve durumu günceller.
-function ciz(liste) {
-  $("#ilanlar").replaceChildren(...liste.map(kart));
-  if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
-  else durum("veri", `${liste.length} ilan`);
+function ciz(gosterilecek) {
+  $("#ilanlar").replaceChildren(...gosterilecek.map(kart));
+  if (gosterilecek.length === 0) durum("bos", "Gösterilecek ilan yok.");
+  else durum("veri", `${gosterilecek.length} ilan`);
 }
+
+// ---------- Adım 6: Süzgeç ve arama ----------
+
+// İki denetimi birlikte uygular: önce alan, sonra arama metni.
+function suz() {
+  const secilenAlan = $("#alan").value;                          // "" = tüm alanlar
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
+
+  const sonuc = ilanlar
+    .filter((ilan) => secilenAlan === "" || ilan.alan === secilenAlan)
+    .filter((ilan) =>
+      ilan.pozisyon.toLocaleLowerCase("tr").includes(aranan) ||
+      ilan.firma.toLocaleLowerCase("tr").includes(aranan)
+    );
+
+  ciz(sonuc);
+}
+
+$("#alan").addEventListener("change", suz);
+$("#arama").addEventListener("input", suz);
+
+// ---------- Başlat ----------
 
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
@@ -50,16 +76,13 @@ async function baslat() {
     const yanit = await fetch(ADRES);
 
     // TAMAMLAYIN 1: Yanıt başarılı değilse (örneğin 404) bir hata fırlatın.
-    // fetch 404'te kendisi hata fırlatmaz; yanit.ok false olur, biz fırlatırız.
     if (!yanit.ok) {
       throw new Error("HTTP " + yanit.status);
     }
 
     // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
-    // json() bir Promise döndürür; await olmazsa ilanlar dizi değil Promise olur.
     ilanlar = await yanit.json();
-
-    ciz(ilanlar);
+    suz(); // 6. adımdan beri ciz yerine süzgeç fonksiyonu çağrılıyor
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }

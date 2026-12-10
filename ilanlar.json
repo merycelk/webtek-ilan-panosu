@@ -81,22 +81,22 @@
   },
   {
     "id": 9,
-    "pozisyon": "Veri Görselleştirme Stajyeri",
-    "firma": "Kestane Grafik",
+    "pozisyon": "Veri Bilimi Stajyeri",
+    "firma": "Syntax Verix",
     "alan": "veri",
     "tur": "staj",
-    "sehir": "Eskişehir",
+    "sehir": "İstanbul",
     "sonBasvuru": "2027-02-10",
-    "aciklama": "Kurum içi raporlar için etkileşimli grafikler ve panolar hazırlayacak stajyer."
+    "aciklama": "Python ve SQL ile veri setlerini inceleyip makine öğrenmesi modelleri için veri hazırlayacak stajyer."
   },
   {
     "id": 10,
-    "pozisyon": "Bulut Altyapı Uzmanı",
-    "firma": "Yıldız Bulut Hizmetleri",
+    "pozisyon": "DevOps Mühendisi",
+    "firma": "Nullbyte Systems",
     "alan": "sistem",
     "tur": "is",
     "sehir": "Sakarya",
     "sonBasvuru": "2027-01-30",
-    "aciklama": "Sanal sunucuların kurulumu, izlenmesi ve otomasyon betiklerinin yazılması."
+    "aciklama": "Bulut sunucuların kurulumu, CI/CD hatlarının yönetimi ve otomasyon betiklerinin yazılması."
   }
 ]
