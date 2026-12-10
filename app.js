@@ -1,5 +1,8 @@
 // app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
-// Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
+// Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch ve modüller çalışmaz.
+
+// Adım 8: veriyi getiren fonksiyon artık veri.js modülünde.
+import { ilanlariGetir } from "./veri.js";
 
 const ADRES = "ilanlar.json";
 const ANAHTAR = "basvuracaklarim"; // localStorage anahtarı (Adım 7)
@@ -127,15 +130,7 @@ async function baslat() {
   sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-    const yanit = await fetch(ADRES);
-
-    // TAMAMLAYIN 1: Yanıt başarılı değilse (örneğin 404) bir hata fırlatın.
-    if (!yanit.ok) {
-      throw new Error("HTTP " + yanit.status);
-    }
-
-    // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
-    ilanlar = await yanit.json();
+    ilanlar = await ilanlariGetir(ADRES);
     suz(); // 6. adımdan beri ciz yerine süzgeç fonksiyonu çağrılıyor
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
