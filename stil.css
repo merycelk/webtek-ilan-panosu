@@ -1,0 +1,249 @@
+:root {
+  --ton: 23; /* Meryem Çelik: son 3 hane 023 → ton 23 */
+  --ana: hsl(var(--ton) 60% 35%);           /* ana renk: başlık, bağlantı, düğme */
+  --ana-koyu: hsl(var(--ton) 60% 25%);      /* düğmenin üzerine gelince */
+  --ana-acik: hsl(var(--ton) 60% 94%);      /* rozet ve açık zeminler */
+  --zemin: hsl(var(--ton) 20% 98%);         /* sayfa arka planı */
+  --kart: #ffffff;
+  --metin: #222222;
+  --soluk: #5f5f5f;
+  --kenar: hsl(var(--ton) 15% 85%);
+  --hata: #b3261e;
+  --basari: #1e7a3a;
+  --kose: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--metin);
+  background: var(--zemin);
+}
+
+/* ---------- Üst bölüm ---------- */
+.ust {
+  background: var(--ana);
+  color: #fff;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.ust h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.ust nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.ust nav a {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------- Ana içerik ---------- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+section {
+  margin-block: 1.5rem 2.5rem;
+}
+
+h2,
+h3 {
+  color: var(--ana);
+}
+
+a {
+  color: var(--ana);
+}
+
+.bolum-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rozet {
+  background: var(--ana-acik);
+  color: var(--ana-koyu);
+  border: 1px solid var(--ana);
+  border-radius: 999px;
+  padding: 0.15rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ---------- Süzgeç ---------- */
+.suzgec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.suzgec .alan-kutu {
+  flex: 1 1 220px;
+}
+
+/* ---------- Durum iletisi (data-durum değerine göre) ---------- */
+#durum {
+  color: var(--soluk);
+  min-height: 1.5em;
+}
+
+#durum[data-durum="hata"] {
+  color: var(--hata);
+  font-weight: 600;
+}
+
+#durum[data-durum="bos"] {
+  font-style: italic;
+}
+
+.kart {
+  background: var(--kart);
+  border: 1px solid var(--kenar);
+  border-top: 4px solid var(--ana);
+  border-radius: var(--kose);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kart h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.kart p {
+  margin: 0;
+}
+
+.kart p:last-of-type {
+  margin-bottom: 0.75rem; /* açıklama ile düğme arasında boşluk */
+}
+
+.kart p:nth-of-type(2) {
+  color: var(--soluk);
+  font-size: 0.9rem;
+}
+
+/* Listedeki kart biraz vurgulansın */
+.kart.listede {
+  background: var(--ana-acik);
+}
+
+/* ---------- Form ---------- */
+form {
+  background: var(--kart);
+  border: 1px solid var(--kenar);
+  border-radius: var(--kose);
+  padding: 1.25rem;
+  max-width: 560px;
+  display: grid;
+  gap: 1rem;
+}
+
+.alan-kutu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--kenar);
+  border-radius: 6px;
+  background: #fff;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--ana);
+  outline-offset: 1px;
+}
+
+/* Kullanıcı alana dokunduktan sonra hatalıysa kırmızı kenar */
+input:user-invalid,
+select:user-invalid {
+  border-color: var(--hata);
+}
+
+.onay {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.onay label {
+  font-weight: 400;
+}
+
+.onay input {
+  margin-top: 0.3rem;
+}
+
+/* ---------- Düğmeler ---------- */
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--ana);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  justify-self: start;
+}
+
+button:hover {
+  background: var(--ana-koyu);
+}
+
+.kart .basvur {
+  margin-top: auto; /* düğme hep kartın altına yaslansın */
+  align-self: flex-start;
+}
+
+.kart.listede .basvur {
+  background: #fff;
+  color: var(--ana);
+  border: 1px solid var(--ana);
+}
+
+#basvuru-ileti {
+  color: var(--basari);
+  font-weight: 600;
+}
+
+/* ---------- Alt bölüm ---------- */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--soluk);
+  border-top: 1px solid var(--kenar);
+}
