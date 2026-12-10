@@ -116,6 +116,18 @@ a {
   font-style: italic;
 }
 
+/* ---------- Adım 4: duyarlı ilan ızgarası ----------
+   auto-fit + minmax: her sütun en az 280px. 375px telefonda
+   yalnızca 1 sütun sığar; 1200px ekranda 3 sütun sığar. */
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
 .kart {
   background: var(--kart);
   border: 1px solid var(--kenar);
